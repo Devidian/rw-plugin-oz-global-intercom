@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.18.3] - 2026-12-01 | Rising World 0.9.4
+
+- Update the provided Rising World Plugin API to 0.9.4.
+
+
 ## [0.18.2] - 2026-11-27 | OZ Global Intercom message delivery
 
 - Incoming messages are decoded once, with the existing relay format and consent behavior preserved.
