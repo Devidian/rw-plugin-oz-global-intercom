@@ -54,6 +54,24 @@ Info/Status panel. The plugin radial menu entry opens the same panel using the
 portfolio-wide Info/Status icon. The panel reports relay connection state,
 player channel state, language data, and selected runtime settings.
 
+## Personal GI default channel
+
+By default, `#message` sends to the configured server default channel. Use
+`##channel` to choose a personal default or `##channel message` to choose it
+and send a message. The channel must be accessible to you. You only receive a
+confirmation when the effective default changes.
+
+Find your current choice under **Saved Data** in the Plugin Manager. It is
+stored per player on the local game server and survives reconnects and restarts.
+It is separate from the relay's `/gi save` option and the standalone chat
+override. `#%` clears that session override. If you lose membership in your
+selected GI channel, join it again or select another with `##`.
+
+With compatible Advanced Chat priority enabled, Advanced Chat owns the
+registered GI routes and presents relay messages with their channel indicator.
+The AC configuration can change the routing prefixes, which default to `#`
+and `##`. GI validates consent and channel membership in both routing modes.
+
 ## Relay Contract
 
 The current WebSocket relay contract is documented in

@@ -8,7 +8,7 @@
     }
   },
   "cmd": {
-    "help": "Plugin Verwendung\nKanal beitreten: PH_CMD_JOIN\nKanal verlassen: PH_CMD_LEAVE\nKanal erstellen: PH_CMD_CREATE\nKanal schließen: PH_CMD_CLOSE\nSchreibe \u003cHelloWorld\u003e in den Server-Standardkanal: PH_CMD_CHAT_DEFAULT\nSchreibe \u003cHelloWorld\u003e ein einen anderen Kanal: PH_CMD_CHAT_OTHER\nSetze deinen Standardkanal auf local zurück: PH_CMD_CHAT_LOCAL\nKanalüberschreibung ändern: PH_CMD_OVERRIDE\nEinstellungen speichern: PH_CMD_SAVE\nDiese Hilfe: PH_CMD_HELP\nPlugin Beschreibung: PH_CMD_INFO\nAktueller Plugin Status: PH_CMD_STATUS\n",
+    "help": "Plugin Verwendung\nKanal beitreten: PH_CMD_JOIN\nKanal verlassen: PH_CMD_LEAVE\nKanal erstellen: PH_CMD_CREATE\nKanal schließen: PH_CMD_CLOSE\nIn deinen GI-Standardkanal schreiben: PH_CMD_CHAT_DEFAULT\nDeinen GI-Standardkanal wählen und optional eine Nachricht senden: PH_CMD_CHAT_OTHER\nFür diese Chatsitzung zum lokalen Chat wechseln: PH_CMD_CHAT_LOCAL\nKanalüberschreibung ändern: PH_CMD_OVERRIDE\nEinstellungen speichern: PH_CMD_SAVE\nDiese Hilfe: PH_CMD_HELP\nPlugin Beschreibung: PH_CMD_INFO\nAktueller Plugin Status: PH_CMD_STATUS\n",
     "info": "Plugin Beschreibung\nfolgt...\n",
     "status": "Plugin Status\nPlugin version: PH_VERSION\nInstallierte Sprachen: PH_LANG_AVAILABLE\nDeine Sprache: PH_LANGUAGE\nVerwendete Sprache: PH_USEDLANG\nWebSocket: PH_STATE_WS\nAktueller Standardkanal: PH_STATE_CH\nEinstellungen speichern: PH_STATE_SAVE\nKanalüberschreibung: PH_STATE_OR\nBeigetretene Kanäle: PH_CHLIST\n"
   },
@@ -32,6 +32,8 @@
         "consent": "Global Intercom benötigt deine Freigabe für externe Datenverarbeitung. Entscheide unter /ozt config im Reiter Externe Datenverarbeitung."
       },
       "ch": {
+        "localprefix": "Verwende das eingestellte Präfix für den lokalen Chat in Advanced Chat.",
+        "settings": "Der Standardkanal für Global Intercom konnte nicht gelesen oder gespeichert werden.",
         "length": "Kanalname muss 3-20 Zeichen lang sein (PH_CHANNEL)",
         "nomember": "Du bist nicht in diesem Kanal (PH_CHANNEL)"
       }
@@ -39,7 +41,8 @@
     "info": {
       "ch": {
         "default": {
-          "reset": "Dein Standardkanal ist jetzt der lokale Server"
+          "changed": "Dein neuer Standardkanal für Global Intercom Nachrichten ist nun <color=#fdd>PH_CHANNEL</color>.",
+          "reset": "Für diese Chatsitzung nutzt du jetzt den lokalen Chat."
         },
         "join": "Zum beitreten verwende PH_CMD_JOIN"
       }
@@ -111,6 +114,11 @@
     "on": "an"
   },
   "tc": {
+    "data": {
+      "default": {
+        "channel": "Persönlicher Global-Intercom-Standardkanal: PH_CHANNEL"
+      }
+    },
     "global": {
       "intercom": {
         "info": {

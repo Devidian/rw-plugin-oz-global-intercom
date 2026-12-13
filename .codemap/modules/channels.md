@@ -3,11 +3,17 @@
 
 ## Responsibility
 
-Player channel operations, commands and settings. The plugin owns player channel behavior. Message payloads are under entities.
+Player channel operations, commands and settings. The plugin owns player channel behavior. The personal default lives in the existing local
+player-settings database. Relay membership remains authoritative. GI can register
+its two routing prefixes as a group with the OZ Tools Advanced Chat bridge.
+Relay message payloads are under entities.
 
 ## Source and tests
 
 - [`GlobalIntercomRuntime`](../../src/de/omegazirkel/risingworld/GlobalIntercomRuntime.java)
+- [`IntercomChat`](../../src/de/omegazirkel/risingworld/globalintercom/IntercomChat.java)
+- [`PersonalIntercomChannel`](../../src/de/omegazirkel/risingworld/globalintercom/PersonalIntercomChannel.java)
+- [`PersonalIntercomChannelTest`](../../src-test/de/omegazirkel/risingworld/globalintercom/PersonalIntercomChannelTest.java)
 - [`GlobalIntercomPlayer`](../../src/de/omegazirkel/risingworld/globalintercom/entities/GlobalIntercomPlayer.java)
 - [`ChatShortcutParser`](../../src/de/omegazirkel/risingworld/globalintercom/ChatShortcutParser.java)
 - [`PluginSettings`](../../src/de/omegazirkel/risingworld/globalintercom/PluginSettings.java)

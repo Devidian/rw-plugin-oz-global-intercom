@@ -1,6 +1,6 @@
 {
   "cmd": {
-    "help": "Utilisation du plugin\nRejoindre le canal: PH_CMD_JOIN\nQuitter le canal: PH_CMD_LEAVE\nCréer un canal: PH_CMD_CREATE\nFermer le canal: PH_CMD_CLOSE\nEcrivez \u003cHelloWorld\u003e sur le canal par défaut: PH_CMD_CHAT_DEFAULT\nEcrivez \u003cHelloWorld\u003e sur un autre canal: PH_CMD_CHAT_OTHER\nRéinitialiser le canal par défaut en local: PH_CMD_CHAT_LOCAL\nModifier le remplacement de discussion: PH_CMD_OVERRIDE\nChanger la base de sauvegarde: PH_CMD_SAVE\nAfficher (ceci) aide: PH_CMD_HELP\nShow Plugin description: PH_CMD_INFO\nAfficher le statut du plug-in: PH_CMD_STATUS\n",
+    "help": "Utilisation du plugin\nRejoindre le canal: PH_CMD_JOIN\nQuitter le canal: PH_CMD_LEAVE\nCréer un canal: PH_CMD_CREATE\nFermer le canal: PH_CMD_CLOSE\nEnvoyer au canal GI par défaut: PH_CMD_CHAT_DEFAULT\nChoisir le canal GI par défaut et envoyer un message facultatif: PH_CMD_CHAT_OTHER\nRevenir au chat local pour cette session: PH_CMD_CHAT_LOCAL\nModifier le remplacement de discussion: PH_CMD_OVERRIDE\nChanger la base de sauvegarde: PH_CMD_SAVE\nAfficher (ceci) aide: PH_CMD_HELP\nShow Plugin description: PH_CMD_INFO\nAfficher le statut du plug-in: PH_CMD_STATUS\n",
     "info": "Plugin description\nsoon...\n",
     "status": "Etat du plugin\nVersion du plugin: PH_VERSION\nLangues installées: PH_LANG_AVAILABLE\nVotre langue: PH_LANGUAGE\nLangue utilisée: PH_USEDLANG\nTraduit par: Google(fr)\nWebSocket: PH_STATE_WS\nCanal par défaut actuel: PH_STATE_CH\nEnregistrer les paramètres sur le backend: PH_STATE_SAVE\nStatut de substitution de conversation: PH_STATE_OR\nCanaux joints: PH_CHLIST\n"
   },
@@ -24,6 +24,8 @@
         "consent": "Global Intercom nécessite votre accord pour le traitement externe des données. Vous pouvez le donner dans /ozt config."
       },
       "ch": {
+        "localprefix": "Utilisez le préfixe local configuré dans Advanced Chat.",
+        "settings": "Impossible de lire ou d’enregistrer le canal Global Intercom par défaut.",
         "length": "la longueur du canal doit comporter 3 à 20 caractères (PH_CHANNEL)",
         "nomember": "vous n\u0027êtes pas dans ce canal (PH_CHANNEL)"
       }
@@ -31,7 +33,8 @@
     "info": {
       "ch": {
         "default": {
-          "reset": "Votre discussion par défaut est maintenant configurée sur le serveur local."
+          "changed": "Votre nouveau canal Global Intercom par défaut est <color=#fdd>PH_CHANNEL</color>.",
+          "reset": "Cette session utilise désormais le chat local."
         },
         "join": "Pour joindre le type PH_CMD_JOIN"
       }
@@ -103,6 +106,11 @@
     "on": "on"
   },
   "tc": {
+    "data": {
+      "default": {
+        "channel": "Canal Global Intercom personnel par défaut : PH_CHANNEL"
+      }
+    },
     "global": {
       "intercom": {
         "info": {

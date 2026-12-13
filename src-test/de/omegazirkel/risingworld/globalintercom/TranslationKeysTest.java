@@ -30,6 +30,7 @@ public class TranslationKeysTest {
         // Info responses are delivered dynamically by the relay.
         keys.add("relay.info.registered");
         keys.add("relay.info.unregistered");
+        keys.add("tc.data.default.channel");
         assertTrue(keys.contains("msg.join"));
         assertTrue(keys.contains("msg.leave"));
         for (String lang : new String[] { "en", "de", "fr", "ru" }) {

@@ -58,7 +58,10 @@ public class WebSocketHandler implements de.omegazirkel.risingworld.tools.WebSoc
                 logger().warn("Could not sign Intercom erasure probe");
             }
         }
-        plugin.dispatchServer(() -> plugin.resyncOnlinePlayersWithRelay());
+        plugin.dispatchServer(() -> {
+            GlobalIntercom.playerMap.clear();
+            plugin.resyncOnlinePlayersWithRelay();
+        });
     }
 
     @Override

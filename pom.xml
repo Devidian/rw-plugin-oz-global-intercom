@@ -5,7 +5,7 @@
 
 	<groupId>com.github.devidian</groupId>
 	<artifactId>rw-plugin-oz-global-intercom</artifactId>
-	<version>0.18.3</version>
+	<version>0.19.0</version>
 	<packaging>jar</packaging>
 	<name>OZGlobalIntercom</name>
 
@@ -43,12 +43,18 @@
 		<dependency>
 			<groupId>com.github.devidian</groupId>
 			<artifactId>rw-plugin-oz-tools</artifactId>
-			<version>0.29.0</version>
+			<version>0.36.0</version>
 		</dependency>
 		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
 			<version>4.12</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.xerial</groupId>
+			<artifactId>sqlite-jdbc</artifactId>
+			<version>3.36.0.3</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>

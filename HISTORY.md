@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [0.19.0] - 2026-12-13
+
+- Select a personal default channel with ##channel and send via #message. Inspect the selection in Saved Data.
+- Support optional Advanced Chat routing and show the actual channel beside the origin indicator.
+- Requires OZ Tools 0.36.0. Install Tools first. Chat colors apply through the colon and message text stays white.
+
 ## [0.18.3] - 2026-12-01 | Rising World 0.9.4
 
 - Update the provided Rising World Plugin API to 0.9.4.

@@ -5,21 +5,18 @@
  */
 package de.omegazirkel.risingworld;
 
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.imageio.ImageIO;
 
 import de.omegazirkel.risingworld.globalintercom.PluginSettings;
-import de.omegazirkel.risingworld.globalintercom.ChatShortcutParser;
 import de.omegazirkel.risingworld.globalintercom.IncomingRelayMessage;
+import de.omegazirkel.risingworld.globalintercom.IntercomChat;
+import de.omegazirkel.risingworld.globalintercom.PersonalIntercomChannel;
 import de.omegazirkel.risingworld.globalintercom.WebSocketHandler;
 import de.omegazirkel.risingworld.globalintercom.entities.ChatMessage;
 import de.omegazirkel.risingworld.globalintercom.entities.GlobalIntercomPlayer;
@@ -50,6 +47,7 @@ import de.omegazirkel.risingworld.tools.settings.PlayerPluginAdminSettings;
 import de.omegazirkel.risingworld.tools.ui.PlayerPluginSettingsOverlay;
 import de.omegazirkel.risingworld.globalintercom.GlobalIntercomPluginInfoStatusProvider;
 import de.omegazirkel.risingworld.globalintercom.ui.GlobalIntercomPlayerPluginSettings;
+import de.omegazirkel.risingworld.globalintercom.ui.GlobalIntercomPlayerPluginData;
 import net.risingworld.api.Plugin;
 import net.risingworld.api.Server;
 import net.risingworld.api.events.player.PlayerChatEvent;
@@ -80,6 +78,8 @@ class GlobalIntercomRuntime extends Plugin {
 	private ServerThreadDispatcher serverThreadDispatcher;
 	private AutoCloseable intercomConsentRegistration;
 	private AutoCloseable intercomDecisionRegistration;
+	private IntercomChat intercomChat;
+	private Runnable playerDataRegistration;
 
 	static boolean flagRestart = false;
 
@@ -105,8 +105,15 @@ class GlobalIntercomRuntime extends Plugin {
 				(dbId, status) -> dispatchServer(() -> onIntercomConsentChanged(dbId, status)));
 		sqliteCon = SQLiteConnectionFactory.open(this);
 		playerSettings = new PlayerSettings(sqliteCon);
+		playerMap.clear();
 
-			wsh = new WebSocketHandler((GlobalIntercom) this);
+		wsh = new WebSocketHandler((GlobalIntercom) this);
+		PersonalIntercomChannel personalChannel = new PersonalIntercomChannel(playerSettings);
+		intercomChat = new IntercomChat((GlobalIntercom) this, s, wsh, personalChannel, t);
+		intercomChat.register();
+		playerDataRegistration = PlayerPluginSettingsOverlay.registerScopedPlayerPluginData(
+				new GlobalIntercomPlayerPluginData(name, getDescription("version"),
+						player -> personalChannel.current(player.getDbID(), s.defaultChannel)));
 		connectRelay(true);
 		erasureRegistration = de.omegazirkel.risingworld.tools.privacy.PlayerErasureService.register(
 				"intercom", ignored -> wsh.erasureReady(), request -> {
@@ -137,6 +144,8 @@ class GlobalIntercomRuntime extends Plugin {
 
 	@Override
 	public void onDisable() {
+		if (intercomChat != null) intercomChat.unregister();
+		if (playerDataRegistration != null) playerDataRegistration.run();
 		if (erasureRegistration != null) erasureRegistration.close();
 		try { if (intercomConsentRegistration != null) intercomConsentRegistration.close(); }
 		catch (Exception ex) { logger().warn("Intercom consent registration cleanup failed: " + ex.getMessage()); }
@@ -301,8 +310,8 @@ class GlobalIntercomRuntime extends Plugin {
 									c.command + "/" + pluginCMD + " join channelname [password]" + c.text)
 							.replace("PH_CMD_LEAVE", c.command + "/" + pluginCMD + " leave channelname" + c.text)
 							.replace("PH_CMD_CHAT_DEFAULT", c.command + "#HelloWorld" + c.text)
-							.replace("PH_CMD_CHAT_OTHER", c.command + "##other HelloWorld" + c.text)
-							.replace("PH_CMD_CHAT_LOCAL", c.command + "#%local HelloWorld" + c.text)
+							.replace("PH_CMD_CHAT_OTHER", c.command + "##other [HelloWorld]" + c.text)
+							.replace("PH_CMD_CHAT_LOCAL", c.command + "#%HelloWorld" + c.text)
 							.replace("PH_CMD_OVERRIDE", c.command + "/" + pluginCMD + " override true|false" + c.text)
 							.replace("PH_CMD_HELP", c.command + "/" + pluginCMD + " help" + c.text)
 							.replace("PH_CMD_INFO", c.command + "/" + pluginCMD + " info" + c.text)
@@ -347,161 +356,12 @@ class GlobalIntercomRuntime extends Plugin {
 		}
 	}
 
-	/**
-	 *
-	 * @param event
-	 * @return
-	 */
 	public boolean isGIMessage(Player player, String message) {
-		// Player player = event.getPlayer();
-		// String message = event.getChatMessage();
-		String noColorText = message.replaceAll("</?color(?:=#?[A-Fa-f0-9]{6})?>", "");
-		GlobalIntercomPlayer giPlayer = playerMap.get(player.getUID() + "");
-		boolean override = giPlayer != null && giPlayer.override;
-		boolean isValidLastChannel = override && player.hasAttribute("gilastch")
-				&& giPlayer.isInChannel((String) player.getAttribute("gilastch"));
-
-		// its a GI message if it starts with # or gilastch is set with override true
-		// AND chat doesnt start with #%
-		return (noColorText.startsWith("#") || (isValidLastChannel && !noColorText.startsWith("#%")));
+		return intercomChat != null && intercomChat.ownsStandaloneInput(player, message);
 	}
 
 	public void onPlayerChat(PlayerChatEvent event) {
-
-		Player player = event.getPlayer();
-		String message = event.getChatMessage();
-		String chatMessage;
-		String channel;
-		String lang = de.omegazirkel.risingworld.OZTools.getPlayerLanguage(event.getPlayer());
-		// log.out("message: "+message,0);
-		String noColorText = message.replaceAll("</?color(?:=#?[A-Fa-f0-9]{6})?>", "");
-		// log.out("noColorText: "+noColorText,0);
-		if (!ExternalDataConsent.isGranted(player, ExternalDataConsent.Purpose.INTERCOM)) {
-			playerMap.remove(player.getUID() + "");
-			player.deleteAttribute("gilastch");
-			if (noColorText.startsWith("#%")) {
-				if (noColorText.length() > 2) event.setChatMessage(s.colorLocal + noColorText.substring(2));
-				else event.setCancelled(true);
-			} else if (noColorText.startsWith("#")) {
-				player.sendTextMessage(c.error + this.getName() + ":> " + c.text + t.get("msg.err.gi.consent", lang));
-				event.setCancelled(true);
-			}
-			return;
-		}
-		GlobalIntercomPlayer giPlayer = playerMap.get(player.getUID() + "");
-		if (giPlayer == null) {
-			if (noColorText.startsWith("#")) {
-				boolean consented = de.omegazirkel.risingworld.tools.ExternalDataConsent.isGranted(player,
-						de.omegazirkel.risingworld.tools.ExternalDataConsent.Purpose.INTERCOM);
-				if (consented) sendPlayerOnlineNotification(player);
-				player.sendTextMessage(c.error + this.getName() + ":> " + c.text
-						+ t.get(consented ? "msg.err.gi.init" : "msg.err.gi.consent", lang));
-				event.setCancelled(true);
-			}
-			return;
-		}
-		boolean override = giPlayer != null && giPlayer.override;
-
-		// long uid = player.getUID();
-
-		if (noColorText.startsWith("#%")) {
-			// reset to local chat
-			player.deleteAttribute("gilastch");
-			if (noColorText.substring(2).length() > 0) {
-				event.setChatMessage(s.colorLocal + noColorText.substring(2));
-			} else {
-				player.sendTextMessage(
-						c.okay + this.getName() + ":>" + c.text + t.get("msg.info.ch.default.reset", lang));
-				event.setCancelled(true); // No text, don't proceed
-			}
-			return;
-		} else if (noColorText.startsWith("#")) {
-			if (noColorText.startsWith("##")) {
-				// this is a message into a special channel
-				String[] msgParts = noColorText.substring(2).split(" ", 2);
-				channel = msgParts[0].toLowerCase();
-				if (msgParts.length > 1) {
-					chatMessage = msgParts[1];
-				} else {
-					chatMessage = "";
-				}
-			} else {
-				channel = s.defaultChannel;
-				chatMessage = noColorText.substring(1);
-			}
-			if (channel.length() > 20) {
-				player.sendTextMessage(c.error + this.getName() + ":> " + c.text
-						+ t.get("msg.err.ch.length", lang).replace("PH_CHANNEL", channel));
-				event.setCancelled(true); // do not post to local chat
-				return;
-			} else if (channel.length() < 3) {
-				player.sendTextMessage(c.error + this.getName() + ":>" + c.text
-						+ t.get("msg.err.ch.length", lang).replace("PH_CHANNEL", channel));
-				event.setCancelled(true); // do not post to local chat
-				return;
-			} else if (giPlayer == null || !giPlayer.isInChannel(channel)) {
-				player.sendTextMessage(c.error + this.getName() + ":>" + c.text
-						+ t.get("msg.err.ch.nomember", lang).replace("PH_CHANNEL", channel) + "\n"
-						+ t.get("msg.info.ch.join", lang).replace("PH_CMD_JOIN",
-								c.command + "/" + pluginCMD + " join " + channel + c.text));
-				event.setCancelled(true); // do not post to local chat
-				return;
-			}
-
-			// Override default text channel
-			if (override) {
-				player.setAttribute("gilastch", channel);
-			}
-
-		} else if (player.hasAttribute("gilastch") && override) {
-			channel = (String) player.getAttribute("gilastch");
-			chatMessage = noColorText;
-		} else {
-			event.setChatMessage(s.colorLocal + noColorText);
-			return; // no Global Intercom Chat message
-		}
-
-		if (giPlayer == null || !giPlayer.isInChannel(channel)) {
-			// The player is not in that channel, return to local
-			player.deleteAttribute("gilastch");
-			event.setChatMessage(s.colorLocal + noColorText);
-			return; // no Global Intercom Chat message
-		}
-
-		event.setCancelled(true);
-		ChatShortcutParser.Result shortcuts = ChatShortcutParser.parse(chatMessage);
-		ChatMessage cmsg = new ChatMessage(player, shortcuts.message(), channel);
-
-		if (shortcuts.hasScreenshot()) {
-			if (s.allowScreenshots == true) {
-				int playerResolutionX = player.getScreenResolutionX();
-				float sizeFactor = 1.0f;
-				if (playerResolutionX > s.maxScreenWidth) {
-					sizeFactor = s.maxScreenWidth * 1f / playerResolutionX * 1f;
-				}
-
-				player.createScreenshot(sizeFactor, 1, !shortcuts.screenshotWithoutGui(), (BufferedImage bimg) -> {
-					final ByteArrayOutputStream os = new ByteArrayOutputStream();
-					try {
-						ImageIO.write(bimg, "jpg", os);
-						cmsg.attachment = Base64.getEncoder().encodeToString(os.toByteArray());
-					} catch (Exception e) {
-						// throw new UncheckedIOException(ioe);
-						logger().fatal("Exception on createScreenshot-> " + e.toString());
-						// e.printStackTrace();
-					}
-					WSMessage<ChatMessage> wsbcm = new WSMessage<>("broadcastMessage", cmsg);
-					wsh.transmitMessageWS(player, wsbcm);
-				});
-			} else {
-				player.sendTextMessage(t.get("msg.screen.notallowed", lang));
-				WSMessage<ChatMessage> wsbcm = new WSMessage<>("broadcastMessage", cmsg);
-				wsh.transmitMessageWS(player, wsbcm);
-			}
-		} else {
-			WSMessage<ChatMessage> wsbcm = new WSMessage<>("broadcastMessage", cmsg);
-			wsh.transmitMessageWS(player, wsbcm);
-		}
+		if (intercomChat != null) intercomChat.onChat(event);
 	}
 
 	public boolean dispatchServer(Runnable task) {
@@ -550,38 +410,15 @@ class GlobalIntercomRuntime extends Plugin {
 	 * @version 0.8.1
 	 * @param cmsg
 	 */
-	public void broadcastMessage(ChatMessage cmsg) {
-
-		for (Player player : Server.getAllPlayers()) {
-			if (!ExternalDataConsent.isGranted(player, ExternalDataConsent.Purpose.INTERCOM)) continue;
-			if (!playerMap.containsKey(player.getUID() + "")) {
-				continue; // Player not initialized with GI
-			}
-			GlobalIntercomPlayer giPlayer = playerMap.get(player.getUID() + "");
-			if (giPlayer != null && giPlayer.isInChannel(cmsg.chatChannel)) {
-				String color = s.colorOther;
-				if ((player.getUID() + "").contentEquals(cmsg.playerUID)) {
-					color = s.colorSelf;
-				}
-				player.sendTextMessage(color + "[" + cmsg.chatChannel.toUpperCase() + "] " + cmsg.playerName + ": "
-						+ c.text + cmsg.chatContent);
-			}
+	public void broadcastMessage(ChatMessage message) {
+		if (intercomChat != null) {
+			intercomChat.present(message.chatChannel, message.playerName, message.playerUID, message.chatContent);
 		}
-
 	}
 
 	public void broadcastMessage(IncomingRelayMessage.Broadcast message) {
-		for (Player player : Server.getAllPlayers()) {
-			if (!ExternalDataConsent.isGranted(player, ExternalDataConsent.Purpose.INTERCOM)) continue;
-			if (!playerMap.containsKey(player.getUID() + "")) {
-				continue;
-			}
-			GlobalIntercomPlayer giPlayer = playerMap.get(player.getUID() + "");
-			if (giPlayer != null && giPlayer.isInChannel(message.channel())) {
-				String color = (player.getUID() + "").contentEquals(message.playerUid()) ? s.colorSelf : s.colorOther;
-				player.sendTextMessage(color + "[" + message.channel().toUpperCase() + "] " + message.playerName()
-						+ ": " + c.text + message.content());
-			}
+		if (intercomChat != null) {
+			intercomChat.present(message.channel(), message.playerName(), message.playerUid(), message.content());
 		}
 	}
 

@@ -14,6 +14,7 @@ import net.risingworld.api.events.player.PlayerCommandEvent;
 import net.risingworld.api.events.player.PlayerConnectEvent;
 import net.risingworld.api.events.player.PlayerDisconnectEvent;
 import net.risingworld.api.events.player.PlayerSpawnEvent;
+import net.risingworld.api.objects.Player;
 
 /** Rising World entry point; relay behavior lives in {@link GlobalIntercomRuntime}. */
 public final class GlobalIntercom extends GlobalIntercomRuntime implements Listener, FileChangeListener {
@@ -31,6 +32,7 @@ public final class GlobalIntercom extends GlobalIntercomRuntime implements Liste
     }
 
     @Override public void onDisable() { super.onDisable(); }
+    @Override public boolean isGIMessage(Player player, String text) { return super.isGIMessage(player, text); }
     @Override public void onJarChanged(Path file) { super.onJarChanged(file); }
     @Override public void onSettingsChanged(Path file) { super.onSettingsChanged(file); }
 

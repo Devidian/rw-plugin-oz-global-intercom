@@ -1,6 +1,6 @@
 {
   "cmd": {
-    "help": "Ispol\u0027zovanie plagina\nPrisoedinit\u0027sya k kanalu: PH_CMD_JOIN\nPokinut\u0027 kanal: PH_CMD_LEAVE\nSozdat\u0027 kanal: PH_CMD_CREATE\nZakryt\u0027 kanal: PH_CMD_CLOSE\nNapishite \u003cHelloWorld\u003e v kanale po umolchaniu: PH_CMD_CHAT_DEFAULT\nNapishite \u003cHelloWorld\u003e v drugoi kanal: PH_CMD_CHAT_OTHER\nSmenit\u0027 kanal po umolchaniu na lokal\u0027nyi: PH_CMD_CHAT_LOCAL\nIzmenit\u0027 pereopredelenie chata: PH_CMD_OVERRIDE\nIzmenit\u0027 bazu dannyh sohraneniya: PH_CMD_SAVE\nPokazat\u0027 (etu) spravku: PH_CMD_HELP\nShow Plugin description: PH_CMD_INFO\nPokazat\u0027 status plagina: PH_CMD_STATUS\n",
+    "help": "Ispol\u0027zovanie plagina\nPrisoedinit\u0027sya k kanalu: PH_CMD_JOIN\nPokinut\u0027 kanal: PH_CMD_LEAVE\nSozdat\u0027 kanal: PH_CMD_CREATE\nZakryt\u0027 kanal: PH_CMD_CLOSE\nОтправить сообщение в канал GI по умолчанию: PH_CMD_CHAT_DEFAULT\nВыбрать канал GI по умолчанию и при желании отправить сообщение: PH_CMD_CHAT_OTHER\nПерейти в локальный чат на время сеанса: PH_CMD_CHAT_LOCAL\nIzmenit\u0027 pereopredelenie chata: PH_CMD_OVERRIDE\nIzmenit\u0027 bazu dannyh sohraneniya: PH_CMD_SAVE\nPokazat\u0027 (etu) spravku: PH_CMD_HELP\nShow Plugin description: PH_CMD_INFO\nPokazat\u0027 status plagina: PH_CMD_STATUS\n",
     "info": "Plugin description\nsoon...\n",
     "status": "Status Plagina\nVersiya plagina: PH_VERSION\nUstanovlennyye yazyki: PH_LANG_AVAILABLE\nVash yazyk: PH_LANGUAGE\nIspol\u0027zuemyi yazyk: PH_USEDLANG\nPerevedeno: Galochka(ru)\nWebSocket: PH_STATE_WS\nTekuchiy kanal po umolchaniu: PH_STATE_CH\nSohranit\u0027 nastroiki servera: PH_STATE_SAVE\nStatus pereopredeleniya chata: PH_STATE_OR\nPrisoedinilis\u0027 k kanalu: PH_CHLIST\n"
   },
@@ -24,6 +24,8 @@
         "consent": "Для Global Intercom требуется ваше согласие на внешнюю обработку данных. Его можно дать в /ozt config."
       },
       "ch": {
+        "localprefix": "Используйте настроенный в Advanced Chat префикс локального чата.",
+        "settings": "Не удалось прочитать или сохранить канал Global Intercom по умолчанию.",
         "length": "Dlina imeni kanala doljna byt\u0027 3-20 simvolov (PH_CHANNEL)",
         "nomember": "Vy ne nahodites\u0027 v etom kanale (PH_CHANNEL)"
       }
@@ -31,7 +33,8 @@
     "info": {
       "ch": {
         "default": {
-          "reset": "Vash chat teper\u0027 nastroen na chat lokal\u0027nogo servera"
+          "changed": "Ваш новый канал Global Intercom по умолчанию: <color=#fdd>PH_CHANNEL</color>.",
+          "reset": "В этом сеансе используется локальный чат."
         },
         "join": "Dlya prisoedineniya PH_CMD_JOIN"
       }
@@ -106,6 +109,11 @@
     "on": "vkl"
   },
   "tc": {
+    "data": {
+      "default": {
+        "channel": "Личный канал Global Intercom по умолчанию: PH_CHANNEL"
+      }
+    },
     "global": {
       "intercom": {
         "info": {

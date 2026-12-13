@@ -8,7 +8,7 @@
     }
   },
   "cmd": {
-    "help": "Plugin Usage\nJoin channel: PH_CMD_JOIN\nLeave channel: PH_CMD_LEAVE\nCreate channel: PH_CMD_CREATE\nClose channel: PH_CMD_CLOSE\nWrite \u003cHelloWorld\u003e to default channel: PH_CMD_CHAT_DEFAULT\nWrite \u003cHelloWorld\u003e to other channel: PH_CMD_CHAT_OTHER\nReset default channel to local: PH_CMD_CHAT_LOCAL\nChange chat-override: PH_CMD_OVERRIDE\nChange save-database: PH_CMD_SAVE\nShow (this) help: PH_CMD_HELP\nShow Plugin description: PH_CMD_INFO\nShow Plugin status: PH_CMD_STATUS\n",
+    "help": "Plugin Usage\nJoin channel: PH_CMD_JOIN\nLeave channel: PH_CMD_LEAVE\nCreate channel: PH_CMD_CREATE\nClose channel: PH_CMD_CLOSE\nSend to your GI default channel: PH_CMD_CHAT_DEFAULT\nSelect your GI default channel and optionally send a message: PH_CMD_CHAT_OTHER\nReturn this chat session to local chat: PH_CMD_CHAT_LOCAL\nChange chat-override: PH_CMD_OVERRIDE\nChange save-database: PH_CMD_SAVE\nShow (this) help: PH_CMD_HELP\nShow Plugin description: PH_CMD_INFO\nShow Plugin status: PH_CMD_STATUS\n",
     "info": "Plugin description\nsoon...\n",
     "status": "Plugin Status\nPlugin version: PH_VERSION\nInstalled languages: PH_LANG_AVAILABLE\nYour language: PH_LANGUAGE\nUsed language: PH_USEDLANG\nTranslated by: Devidian\nWebSocket: PH_STATE_WS\nCurrent default channel: PH_STATE_CH\nSave settings on backend: PH_STATE_SAVE\nChat-override status: PH_STATE_OR\nChannels joined: PH_CHLIST\n"
   },
@@ -32,6 +32,8 @@
         "consent": "Global Intercom needs your permission for external data processing. Choose under /ozt config on the External data processing tab."
       },
       "ch": {
+        "localprefix": "Use the configured Advanced Chat local prefix to send this message to local chat.",
+        "settings": "The Global Intercom default channel could not be read or saved.",
         "length": "channel length must be 3-20 characters (PH_CHANNEL)",
         "nomember": "you are not in this channel (PH_CHANNEL)"
       }
@@ -39,7 +41,8 @@
     "info": {
       "ch": {
         "default": {
-          "reset": "Your default chat is now set to local server chat"
+          "changed": "Your new Global Intercom default channel is <color=#fdd>PH_CHANNEL</color>.",
+          "reset": "Your chat session is now using local chat."
         },
         "join": "To join type PH_CMD_JOIN"
       }
@@ -111,6 +114,11 @@
     "on": "on"
   },
   "tc": {
+    "data": {
+      "default": {
+        "channel": "Personal Global Intercom default channel: PH_CHANNEL"
+      }
+    },
     "global": {
       "intercom": {
         "info": {
