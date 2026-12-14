@@ -86,7 +86,7 @@ public class PluginSettings {
 			// motd settings
 			sendPluginWelcome = bool(settings, "sendPluginWelcome", false);
 
-			webSocketURI = new URI(settings.getProperty("webSocketURI", "wss://rw.gi.omega-zirkel.de/ws"));
+			webSocketURI = new URI(settings.getProperty("webSocketURI", "wss://rw-gi.omega-zirkel.de/ws"));
 			defaultChannel = settings.getProperty("defaultChannel", "global");
 			joinDefault = bool(settings, "joinDefault", true);
 			colorOther = settings.getProperty("colorOther", "<color=#3881f7>");

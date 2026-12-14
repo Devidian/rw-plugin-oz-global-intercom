@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [0.19.1] - 2026-12-14
+
+- Connect directly to `wss://rw-gi.omega-zirkel.de/ws` by default so an outage of the legacy proxy no longer interrupts new connections using the default settings.
+- Existing world settings are preserved. To switch an existing world, update webSocketURI in its settings file.
+- Requires OZ Tools 0.36.0 or later.
+
 ## [0.19.0] - 2026-12-13
 
 - Select a personal default channel with ##channel and send via #message. Inspect the selection in Saved Data.

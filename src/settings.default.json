@@ -6,7 +6,7 @@
     "maxScreenWidth": 1280,
     "joinDefault": false,
     "defaultChannel": "global",
-    "webSocketURI": "wss://rwgi.omega-zirkel.de/ws"
+    "webSocketURI": "wss://rw-gi.omega-zirkel.de/ws"
   },
   "color": {
     "other": "<color=#3881f7>",

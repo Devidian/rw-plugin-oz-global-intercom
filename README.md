@@ -45,6 +45,8 @@ Should look like this:
 ## Admin Settings And Status
 
 Global Intercom registers safe admin `PluginSettings` metadata through OZTools.
+The default relay endpoint is `wss://rw-gi.omega-zirkel.de/ws`.
+
 Admins can edit grouped logging, runtime, relay, chat color, player-message, and
 screenshot settings from the shared Tools settings UI. Integer filtering for
 `maxScreenWidth` is provided by OZTools.
