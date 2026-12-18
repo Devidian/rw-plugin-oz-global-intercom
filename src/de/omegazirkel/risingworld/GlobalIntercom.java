@@ -32,6 +32,7 @@ public final class GlobalIntercom extends GlobalIntercomRuntime implements Liste
     }
 
     @Override public void onDisable() { super.onDisable(); }
+    @Override public String accessibleChatChannel(Player player) { return super.accessibleChatChannel(player); }
     @Override public boolean isGIMessage(Player player, String text) { return super.isGIMessage(player, text); }
     @Override public void onJarChanged(Path file) { super.onJarChanged(file); }
     @Override public void onSettingsChanged(Path file) { super.onSettingsChanged(file); }

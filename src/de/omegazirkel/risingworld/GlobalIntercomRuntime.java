@@ -356,6 +356,10 @@ class GlobalIntercomRuntime extends Plugin {
 		}
 	}
 
+	public String accessibleChatChannel(Player player) {
+		return intercomChat == null ? null : intercomChat.accessibleChatChannel(player);
+	}
+
 	public boolean isGIMessage(Player player, String message) {
 		return intercomChat != null && intercomChat.ownsStandaloneInput(player, message);
 	}

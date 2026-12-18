@@ -1,0 +1,1 @@
+- Show the accessible personal GI default in the optional Advanced Chat channel bar.

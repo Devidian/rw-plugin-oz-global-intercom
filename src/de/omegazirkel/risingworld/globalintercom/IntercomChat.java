@@ -235,6 +235,13 @@ public final class IntercomChat {
         return ExternalDataConsent.isGranted(player, ExternalDataConsent.Purpose.INTERCOM);
     }
 
+    public String accessibleChatChannel(Player player) {
+        if (!running || !GlobalIntercom.isRelayConnected() || !consented(player)) return null;
+        String channel = personalChannel.current(player.getDbID(), settings.defaultChannel);
+        return PersonalIntercomChannel.valid(channel) && mayRead(player, channel)
+                ? PersonalIntercomChannel.display(channel) : null;
+    }
+
     private static boolean mayRead(Player player, String channel) {
         if (!consented(player)) return false;
         GlobalIntercomPlayer member = memberSnapshot(player);
