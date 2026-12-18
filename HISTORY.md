@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.19.3] - 2026-12-18
+
+- The Advanced Chat tooltip now shows your personal Intercom channel when connected and authorized. The channel name stays hidden when access is unavailable.
+- Requires Rising World 0.9.4.5 and OZ Tools 0.38.1.
+
 ## [0.19.2] - 2026-12-18
 
 - The Intercom shortcut starts hidden. Your saved preference is preserved.

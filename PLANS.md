@@ -1,5 +1,6 @@
 # PLANS.md
 
+- [x] Expose the accessible personal channel to the Advanced Chat legend.
 - [x] Give a consent-specific hint for blocked intercom shortcuts.
 - [ ] Verify the hint with a declined player on Development.
 

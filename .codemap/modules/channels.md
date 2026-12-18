@@ -6,6 +6,7 @@
 Player channel operations, commands and settings. The plugin owns player channel behavior. The personal default lives in the existing local
 player-settings database. Relay membership remains authoritative. GI can register
 its two routing prefixes as a group with the OZ Tools Advanced Chat bridge.
+The optional `accessibleChatChannel` lookup returns the display name only after connection, consent and read-access checks.
 Relay message payloads are under entities.
 
 ## Source and tests

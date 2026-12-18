@@ -1,6 +1,6 @@
 # Installation (prebuild)
 
-Requires Rising World 0.9.4.5 and OZ Tools 0.37.0. The Intercom shortcut starts hidden. Your saved preference is preserved.
+Requires Rising World 0.9.4.5 and OZ Tools 0.38.1. The Intercom shortcut starts hidden. Your saved preference is preserved.
 
 If a player uses an intercom chat shortcut without the external-data permission, the plugin points them to `/ozt config` instead of reporting that the intercom is still initializing.
 
@@ -70,6 +70,8 @@ stored per player on the local game server and survives reconnects and restarts.
 It is separate from the relay's `/gi save` option and the standalone chat
 override. `#%` clears that session override. If you lose membership in your
 selected GI channel, join it again or select another with `##`.
+
+The Advanced Chat tooltip shows the personal channel only while the relay is connected and the player has consented and can read that channel.
 
 With compatible Advanced Chat priority enabled, Advanced Chat owns the
 registered GI routes and presents relay messages with their channel indicator.
