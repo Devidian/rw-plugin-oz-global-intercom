@@ -1,8 +1,10 @@
 # Installation (prebuild)
 
+Requires Rising World 0.9.4.5 and OZ Tools 0.37.0. The Intercom shortcut starts hidden. Your saved preference is preserved.
+
 If a player uses an intercom chat shortcut without the external-data permission, the plugin points them to `/ozt config` instead of reporting that the intercom is still initializing.
 
-**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4 JAR.
+**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4.5 JAR.
 
 Download the latest zip files from [here (OZTools)](https://github.com/Devidian/rw-plugin-oz-tools/releases) and [here (Global Intercom)](https://github.com/Devidian/rw-plugin-oz-global-intercom/releases) and unpack them into your plugins folder.
 

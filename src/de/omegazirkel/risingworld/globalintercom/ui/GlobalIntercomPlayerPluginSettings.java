@@ -4,6 +4,7 @@ import de.omegazirkel.risingworld.GlobalIntercom;
 import de.omegazirkel.risingworld.tools.I18n;
 import de.omegazirkel.risingworld.tools.ui.BasePlayerPluginSettingsPanel;
 import de.omegazirkel.risingworld.tools.ui.OZUIElement;
+import de.omegazirkel.risingworld.tools.ui.InventoryOverlayPanel;
 import de.omegazirkel.risingworld.tools.ui.PlayerPluginSettings;
 import de.omegazirkel.risingworld.tools.ui.PluginShortcutVisibility;
 import net.risingworld.api.objects.Player;
@@ -35,6 +36,7 @@ public class GlobalIntercomPlayerPluginSettings extends PlayerPluginSettings {
                 element.addChild(switchButtons(uiPlayer, visible, event -> {
                     if (GlobalIntercom.playerSettings != null) {
                         GlobalIntercom.playerSettings.setBoolean(uiPlayer.getDbID(), shortcutKey(), !visible);
+                        InventoryOverlayPanel.refreshAllVisible();
                     }
                     redrawContent();
                 }));
@@ -44,8 +46,8 @@ public class GlobalIntercomPlayerPluginSettings extends PlayerPluginSettings {
     }
 
     public static boolean shortcutVisible(Player player) {
-        return GlobalIntercom.playerSettings == null
-                || GlobalIntercom.playerSettings.getBoolean(player.getDbID(), shortcutKey()).orElse(true);
+        return player != null && GlobalIntercom.playerSettings != null
+                && GlobalIntercom.playerSettings.getBoolean(player.getDbID(), shortcutKey()).orElse(false);
     }
 
     private static String shortcutKey() {

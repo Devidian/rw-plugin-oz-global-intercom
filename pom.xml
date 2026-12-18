@@ -5,7 +5,7 @@
 
 	<groupId>com.github.devidian</groupId>
 	<artifactId>rw-plugin-oz-global-intercom</artifactId>
-	<version>0.19.1</version>
+	<version>0.19.2</version>
 	<packaging>jar</packaging>
 	<name>OZGlobalIntercom</name>
 
@@ -37,13 +37,13 @@
 		<dependency>
 			<groupId>net.risingworld</groupId>
 			<artifactId>PluginAPI</artifactId>
-			<version>0.9.4</version>
+			<version>0.9.4.5</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.github.devidian</groupId>
 			<artifactId>rw-plugin-oz-tools</artifactId>
-			<version>0.36.0</version>
+			<version>0.37.0</version>
 		</dependency>
 		<dependency>
 			<groupId>junit</groupId>
@@ -113,7 +113,7 @@
 							<file>${project.basedir}/libs/PluginAPI.jar</file>
 							<groupId>net.risingworld</groupId>
 							<artifactId>PluginAPI</artifactId>
-							<version>0.9.4</version>
+							<version>0.9.4.5</version>
 							<packaging>jar</packaging>
 						</configuration>
 					</execution>

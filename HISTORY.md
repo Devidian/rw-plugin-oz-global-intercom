@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.19.2] - 2026-12-18
+
+- The Intercom shortcut starts hidden. Your saved preference is preserved.
+- Requires Rising World 0.9.4.5 and OZ Tools 0.37.0.
+
 ## [0.19.1] - 2026-12-14
 
 - Connect directly to `wss://rw-gi.omega-zirkel.de/ws` by default so an outage of the legacy proxy no longer interrupts new connections using the default settings.
